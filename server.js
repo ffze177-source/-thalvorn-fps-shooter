@@ -201,33 +201,37 @@ const STATIC_ROOT = __dirname;
 const PUBLIC_PATHS = ["/index.html", "/styles.css", "/main.js", "/network.js", "/audio.js", "/camera.js", "/city.js", "/environment.js", "/forest.js", "/hud.js", "/minimap.js", "/pickups.js", "/player.js", "/remote-players.js", "/terrain.js", "/touch-controls.js", "/vehicles.js", "/weapons.js", "/soldier.glb", "/environmentSpecular.env"];
 
 function serveStatic(req, res) {
-    let filePath = req.url === "/" ? "/index.html" : req.url;
-    // Remove query strings
-    filePath = filePath.split("?")[0];
-
-    // Security: only serve explicitly allowed paths
-    const isAllowed = PUBLIC_PATHS.some(
-        (p) => filePath === p || (p.endsWith("/") && filePath.startsWith(p))
-    );
-    if (!isAllowed) {
-        res.writeHead(403);
-        res.end("Forbidden");
-        return;
-    }
-
-    // Decode percent-encoded traversal attempts
-    let decodedPath;
+    // Ignore the browser's automatic favicon request.
+    let pathname;
     try {
-        decodedPath = decodeURIComponent(filePath);
+        pathname = new URL(req.url, "http://localhost").pathname;
+        pathname = decodeURIComponent(pathname);
     } catch (e) {
         res.writeHead(400);
         res.end("Bad request");
         return;
     }
 
-    const fullPath = path.normalize(path.join(STATIC_ROOT, decodedPath));
+    if (pathname === "/favicon.ico") {
+        res.writeHead(204);
+        res.end();
+        return;
+    }
 
-    // Security: prevent directory traversal
+    // The game homepage is always served from the site root.
+    const filePath = pathname === "/" ? "/index.html" : pathname;
+
+    // Security: only serve explicitly allowed game files.
+    if (!PUBLIC_PATHS.includes(filePath)) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Not found");
+        console.warn("[HTTP] Blocked or missing public path:", filePath);
+        return;
+    }
+
+    const fullPath = path.resolve(STATIC_ROOT, "." + filePath);
+
+    // Security: prevent directory traversal.
     if (!fullPath.startsWith(STATIC_ROOT + path.sep)) {
         res.writeHead(403);
         res.end("Forbidden");
@@ -243,12 +247,16 @@ function serveStatic(req, res) {
                 res.writeHead(404);
                 res.end("Not found: " + filePath);
             } else {
+                console.error("[HTTP] Static file error:", filePath, err.message);
                 res.writeHead(500);
                 res.end("Server error");
             }
             return;
         }
-        res.writeHead(200, { "Content-Type": contentType });
+        res.writeHead(200, {
+            "Content-Type": contentType,
+            "Cache-Control": "no-cache"
+        });
         res.end(data);
     });
 }

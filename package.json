@@ -1,26 +1,12 @@
 {
-  "name": "thalvorn-shooter",
-  "version": "1.0.0",
-  "description": "3D Multiplayer First-Person & Third-Person Shooter built with Babylon.js, Web Audio API, and WebSocket LAN/WAN server.",
-  "main": "server/server.js",
+  "name": "thalvorn-fps-shooter",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Thalvorn FPS multiplayer server",
+  "main": "server.js",
   "scripts": {
-    "start": "node server/server.js",
-    "server": "node server/server.js",
-    "dev": "node server/server.js"
+    "start": "node server.js"
   },
-  "keywords": [
-    "babylonjs",
-    "fps",
-    "tps",
-    "webgl",
-    "multiplayer",
-    "websocket",
-    "gamedev",
-    "3d",
-    "javascript"
-  ],
-  "author": "Julio",
-  "license": "MIT",
   "dependencies": {
     "ws": "^8.16.0"
   }

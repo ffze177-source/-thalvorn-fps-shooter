@@ -1,76 +1,39 @@
-THALVORN FPS SHOOTER — PUBLICAR ONLINE NO RENDER PELO CELULAR
-================================================================
+THALVORN FPS — HOSPEDAGEM ONLINE SEM TERMUX
 
-IMPORTANTE
-- Este pacote mantém os arquivos do jogo recebidos.
-- Não foram removidos nem editados personagens, mapas, armas, gráficos,
-  controles ou mecânicas do jogo.
-- A configuração Render já está incluída em render.yaml.
-- O jogo ainda NÃO está publicado. Ele só ficará online depois que você
-  enviar os arquivos ao GitHub e concluir a criação do serviço no Render.
+Este pacote mantém os arquivos originais do jogo. Foi acrescentado apenas render.yaml,
+que configura a hospedagem do servidor Node/WebSocket no Render.
 
-PARTE 1 — EXTRAIR O ZIP NO ANDROID
-1. Abra o aplicativo Arquivos / Meus Arquivos.
-2. Entre em Downloads e toque em Thalvorn-FPS-Online-Render.zip.
-3. Escolha Extrair.
-4. Abra a pasta extraída. Você deve enxergar index.html, package.json,
-   render.yaml e as pastas css, js, models e server.
-   NÃO envie apenas o ZIP para o GitHub: o GitHub não descompacta esse ZIP
-   automaticamente. Envie o conteúdo extraído.
+O QUE VOCÊ PRECISA:
+- Conta no GitHub
+- Conta no Render (pode começar no plano gratuito)
+- Não precisa instalar Termux nem Node.js no celular
 
-PARTE 2 — CRIAR O REPOSITÓRIO NO GITHUB
-1. Abra https://github.com no Chrome e entre na sua conta.
-2. Toque no + e escolha New repository.
-3. Nome: thalvorn-fps
-4. Marque Public (ou Private, se preferir) e toque em Create repository.
-5. Na página do repositório, escolha Add file > Upload files.
-6. No seletor de arquivos do Android, abra a pasta extraída.
-7. Selecione e envie TODOS os arquivos e pastas que estão dentro dela.
-   Se o seletor não permitir escolher pastas, entre em cada pasta e envie
-   seus arquivos, mantendo a mesma estrutura.
-8. Confirme que index.html, package.json e render.yaml aparecem na raiz
-   do repositório e que server/, css/, js/ e models/ também estão na raiz.
-   Não deixe tudo dentro de uma pasta extra chamada
-   "Thalvorn-FPS-Online-Render".
-9. Toque em Commit changes.
+PASSOS:
+1. No GitHub, crie um repositório novo chamado thalvorn-fps.
+2. Envie TODOS os arquivos e pastas deste pacote para a raiz do repositório.
+   Importante: index.html, package.json, render.yaml, server/, css/, js/ e models/
+   devem ficar na raiz, não dentro de uma pasta extra.
+3. Entre em https://render.com e crie uma conta.
+4. No painel Render: New + > Blueprint.
+5. Conecte o GitHub e selecione o repositório thalvorn-fps.
+6. O Render vai ler render.yaml. Confirme a criação do serviço no plano Free.
+7. Espere o deploy terminar. Abra a URL https://thalvorn-fps.onrender.com
+   (ou a URL exata mostrada no painel Render).
+8. Na tela do jogo, Server Address deve ser preenchido com o domínio do Render,
+   sem https:// e sem caminho, por exemplo: thalvorn-fps.onrender.com.
+   Se não preencher automaticamente, digite o domínio exibido no painel.
+9. Toque em Connect & Play.
 
-PARTE 3 — PUBLICAR NO RENDER
-1. Abra https://dashboard.render.com e entre na sua conta.
-2. Toque em New + > Blueprint.
-3. Conecte o GitHub, se ainda não estiver conectado, e autorize o acesso.
-4. Escolha o repositório thalvorn-fps.
-5. O Render vai detectar o arquivo render.yaml.
-6. Revise e crie o serviço. O pacote configura:
-   - Tipo: Web Service
-   - Runtime: Node
-   - Plano: Free
-   - Build command: npm install
-   - Start command: npm start
-7. Aguarde o deploy. Na página do serviço, acompanhe Events/Logs até aparecer
-   que o deploy terminou com sucesso.
-8. Copie a URL pública mostrada pelo Render. Ela será parecida com
-   https://thalvorn-fps.onrender.com, mas use exatamente a URL que o Render
-   mostrar. Não presuma que esse nome estará disponível.
+OBSERVAÇÕES:
+- O Render aceita WebSocket, necessário ao multiplayer do Thalvorn.
+- No plano gratuito, o servidor pode dormir após 15 minutos sem tráfego; o primeiro
+  acesso depois disso pode demorar cerca de um minuto para acordar.
+- O jogo continua precisando de internet e de um navegador com WebGL.
+- O multiplayer público depende de o servidor estar ativo. Compartilhe a URL do site
+  com os outros jogadores; todos usam o mesmo domínio no campo Server Address.
+- Não publique imagens privadas ou informações pessoais no repositório.
 
-PARTE 4 — ENTRAR NO JOGO
-1. Abra a URL do Render no Chrome.
-2. Na tela inicial, deixe Server Address vazio (o jogo usa automaticamente
-   o domínio do próprio site) ou informe somente o domínio, sem https://.
-3. Toque em Connect & Play.
-4. Para jogar com outras pessoas, envie a URL do site para elas. Todos devem
-   abrir o mesmo endereço e conectar ao mesmo servidor.
-
-OBSERVAÇÕES IMPORTANTES
-- O servidor usa WebSocket. Quando o site abre em HTTPS, o jogo conecta
-  usando WSS automaticamente.
-- No plano gratuito do Render, o serviço pode ficar inativo após um período
-  sem uso. A primeira abertura depois disso pode demorar enquanto ele acorda.
-- O jogo precisa de internet e de um navegador compatível com WebGL.
-- Não coloque senhas, chaves privadas ou informações pessoais no repositório.
-- Se o deploy falhar, abra Render > serviço > Logs e envie uma captura da
-  mensagem de erro. Não apague nem altere arquivos do jogo sem necessidade.
-
-LIMITAÇÃO
-Este pacote prepara os arquivos, mas não consegue entrar na sua conta,
-criar o repositório ou publicar por você. A URL só funcionará depois que
-você concluir as etapas acima.
+IMPORTANTE:
+Eu não consigo criar a conta, aceitar os termos ou publicar no seu GitHub/Render por você.
+Este pacote está preparado para o deploy, mas ainda não está hospedado. O endereço online
+só existirá depois que você concluir os passos acima.

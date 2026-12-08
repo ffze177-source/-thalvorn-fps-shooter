@@ -1,0 +1,13 @@
+THALVORN FPS — VERSÃO PARA GITHUB COM TODOS OS ARQUIVOS NA RAIZ
+
+Esta versão foi preparada para o seu repositório atual, onde os arquivos aparecem todos juntos na raiz.
+
+O que fazer:
+1. Extraia este ZIP no celular.
+2. Abra o repositório existente no GitHub e escolha Add file > Upload files.
+3. Selecione TODOS os arquivos extraídos deste ZIP (não selecione o próprio ZIP).
+4. Envie para a raiz do repositório. Quando o GitHub perguntar sobre arquivos já existentes, confirme a substituição/atualização.
+5. Confirme o Commit changes.
+6. Depois, no Render, crie um Blueprint a partir desse mesmo repositório; o render.yaml configura o serviço.
+
+IMPORTANTE: Não envie pastas. Nesta versão, CSS, JavaScript, modelo 3D e servidor ficam na raiz. Os arquivos de jogo foram mantidos; apenas os caminhos de carregamento e a inicialização do servidor foram adaptados para essa organização.

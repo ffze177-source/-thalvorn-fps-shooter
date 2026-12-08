@@ -195,10 +195,10 @@ function checkRateLimit(player) {
 }
 
 // ---- Static File Server ----
-const STATIC_ROOT = path.join(__dirname, "..");
+const STATIC_ROOT = __dirname;
 
 // Whitelist of publicly served paths (never the repo root, source, or configs)
-const PUBLIC_PATHS = ["/index.html", "/css/", "/js/", "/models/"];
+const PUBLIC_PATHS = ["/index.html", "/styles.css", "/main.js", "/network.js", "/audio.js", "/camera.js", "/city.js", "/environment.js", "/forest.js", "/hud.js", "/minimap.js", "/pickups.js", "/player.js", "/remote-players.js", "/terrain.js", "/touch-controls.js", "/vehicles.js", "/weapons.js", "/soldier.glb", "/environmentSpecular.env"];
 
 function serveStatic(req, res) {
     let filePath = req.url === "/" ? "/index.html" : req.url;
